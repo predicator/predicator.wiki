@@ -1,0 +1,32 @@
+Predicator compiles a string predicate source into instructions to be evaluated by a stack machine. This page describes this state machine.
+
+## Stack Machine
+
+* Instructions
+* Stack
+* Stack pointer
+* Context
+
+## Operations
+
+Each instruction is and stored as an array with at least one element. The first element in the array is the opcode as a string, an additional data element may be present based on the opcode.
+
+| Opcode | Data | Description |
+| -- | -- | -- |
+| not | - | Pop the top of the stack off and push on the inverse of that value |
+| lit | literal value | Push the provided **literal value** onto the stack (such as an Integer, String) |
+| array | array value | Push the provided **array value** onto the stack (such as an array of Integers) |
+| load | variable name | Query the context for the **variable name** and push that value onto the stack |
+| jfalse | offset | If the top of the stack is `false` add the offset to the `instruction pointer`, otherwise pop the top value off the stack |
+| jtrue | offset | If the top of the stack is `true` add the offset to the `instruction pointer`, otherwise pop the top value off the stack |
+| to_bool | - | Pop the top of the stack off, convert it to a boolean and push that value onto the stack |
+| to_int | - | Pop the top of the stack off, convert it to an integer and push that value onto the stack |
+| to_str | - | Pop the top of the stack off, convert it to a string and push that value onto the stack |
+| to_date | - | Pop the top of the stack off, convert it to a date and push that value onto the stack |
+| date_ago | - | Pop the top of stack off (an integer number of seconds), subtract that number of seconds from `Now`, convert the result to a date and push that value onto the stack |
+| date_from_now | - | Pop the top of stack off (an integer number of seconds), add that number of seconds to `Now`, convert the result to a date and push that value onto the stack |
+| blank | - | Pop the top of stack off, push on a boolean of whether or not that value is nil, empty or blank |
+| present | - | Pop the top of stack off, push on the opposite of `blank` (a boolean of whether or not that value is NOT nil, empty or blank) |
+| compare | comparison type | TODO |
+
+
