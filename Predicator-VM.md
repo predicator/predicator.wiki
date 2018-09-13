@@ -27,6 +27,14 @@ Each instruction is and stored as an array with at least one element. The first 
 | date_from_now | - | Pop the top of stack off (an integer number of seconds), add that number of seconds to `Now`, convert the result to a date and push that value onto the stack |
 | blank | - | Pop the top of stack off, push on a boolean of whether or not that value is nil, empty or blank |
 | present | - | Pop the top of stack off, push on the opposite of `blank` (a boolean of whether or not that value is NOT nil, empty or blank) |
-| compare | comparison type | TODO |
+| compare | "EQ" | Pop the **RHS** (Right Hand Side) off the stack. Pop the **LHS** (Left Hand Side) off the stack. Push on the value of **LHS** == **RHS** |
+| compare | "GT" | Pop the **RHS** off the stack. Pop the **LHS** off the stack. Push on the value of **LHS** > **RHS** |
+| compare | "LT" | Pop the **RHS** off the stack. Pop the **LHS** off the stack. Push on the value of **LHS** < **RHS** |
+| compare | "IN" | Pop the **RHS** off the stack (an array). Pop the **LHS** off the stack. Push on the value of **RHS**.include? **LHS** |
+| compare | "NOTIN" | Pop the **RHS** off the stack (an array). Pop the **LHS** off the stack. Push on the value of !(**RHS**.include? **LHS**) |
+| compare | "BETWEEN" | Pop the **max** off the stack. Pop the **min** off the stack. Pop the **val** off the stack. Push on the value of **val**.between? **min**, **max** |
+| compare | "STARTSWITH" | Pop the **RHS** off the stack. Pop the **LHS** off the stack. Push on the value of **LHS**.start_with? **RHS** (or **LHS**.match(/^#{**RHS**}/) |
+| compare | "ENDSWITH" | Pop the **RHS** off the stack. Pop the **LHS** off the stack. Push on the value of **LHS**.end_with? **RHS** (or **LHS**.match(/#{**RHS**}$/) |
+
 
 
